@@ -35,10 +35,10 @@ The main aim of this project was to recreate the look, feel, and functionality o
 # 5. Technologies Used
 
 Technology | Purpose
-HTML | To create the structure of the website
-CSS | For styling, layout, colours, and responsiveness
+HTML       | To create the structure of the website
+CSS        | For styling, layout, colours, and responsiveness
 JavaScript | For dynamic features like Search, Cart, Filter, and Sort
-Unsplash | For high-quality product images
+Unsplash   | For high-quality product images
 
 # 6. Features of the Project
 
