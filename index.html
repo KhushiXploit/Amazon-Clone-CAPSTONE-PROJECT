@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>amazon.in - Online Shopping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        body {
+            background: #e3e6e6
+        }
+
+        .top {
+            background: #131921;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 10px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .logo i {
+            color: #febd69;
+            font-style: normal
+        }
+
+        .loc {
+            font-size: 12px;
+            line-height: 1.2;
+            cursor: pointer
+        }
+
+        .loc b {
+            font-size: 14px
+        }
+
+        .search {
+            flex: 1;
+            display: flex;
+            height: 42px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff
+        }
+
+        .search select {
+            border: none;
+            background: #f3f3f3;
+            padding: 0 8px;
+            outline: none;
+            font-size: 13px
+        }
+
+        .search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 12px;
+            font-size: 15px
+        }
+
+        .search button {
+            background: #febd69;
+            border: none;
+            width: 48px;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .nav-item {
+            font-size: 12px;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .nav-item b {
+            font-size: 14px
+        }
+
+        .cart-btn {
+            background: #131921;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .cart-btn span {
+            background: #febd69;
+            color: #000;
+            padding: 2px 7px;
+            border-radius: 50%;
+            margin-left: 4px
+        }
+
+    
+        .sub {
+            background: #232f3e;
+            color: #fff;
+            display: flex;
+            gap: 18px;
+            padding: 8px 18px;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: nowrap
+        }
+
+        .sub span {
+            cursor: pointer
+        }
+
+        .sub span:hover {
+            text-decoration: underline
+        }
+
+
+        .hero {
+            height: 320px;
+            background: linear-gradient(90deg, #ff9900, #ff6b35), url('https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px
+        }
+
+        .hero-box {
+            background: #fff;
+            padding: 14px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+            text-align: center;
+            max-width: 90%
+        }
+
+        .hero-box b {
+            color: #007185
+        }
+
+        .hero-box button {
+            background: #ffd814;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin-top: 8px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+    
+        .filters {
+            max-width: 1300px;
+            margin: 15px auto;
+            padding: 0 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .filters button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .filters button.active {
+            background: #131921;
+            color: #fff
+        }
+
+        .filters select {
+            padding: 8px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: #fff
+        }
+
+        
+        .wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px 30px
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin: 15px 0 12px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+            transition: .2s;
+            position: relative
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15)
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #cc0c39;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .heart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, .2)
+        }
+
+        .heart.active {
+            color: red
+        }
+
+        .card-body {
+            padding: 14px
+        }
+
+        .card-body h3 {
+            font-size: 16px;
+            margin-bottom: 4px
+        }
+
+        .stars {
+            color: #ffa41c;
+            font-size: 13px
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 6px 0
+        }
+
+        .price del {
+            font-size: 14px;
+            color: #565959;
+            font-weight: 400
+        }
+
+        .price small {
+            color: #007600;
+            font-size: 13px
+        }
+
+        .delivery {
+            font-size: 12px;
+            color: #565959
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .btn-add {
+            flex: 1;
+            background: #ffd814;
+            border: none;
+            padding: 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn-buy {
+            flex: 1;
+            background: #ffa41c;
+            border: none;
+            padding: 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+    
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            display: none;
+            z-index: 200
+        }
+
+        .drawer {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 380px;
+            max-width: 92vw;
+            height: 100%;
+            background: #fff;
+            z-index: 201;
+            transform: translateX(100%);
+            transition: .3s;
+            display: flex;
+            flex-direction: column
+        }
+
+        .drawer.open {
+            transform: translateX(0)
+        }
+
+        .overlay.show {
+            display: block
+        }
+
+        .drawer-head {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow: auto;
+            padding: 15px
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px
+        }
+
+        .qty {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px
+        }
+
+        .qty button {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer
+        }
+
+        .remove {
+            color: #007185;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 4px
+        }
+
+        .drawer-foot {
+            padding: 15px;
+            border-top: 1px solid #eee
+        }
+
+        .checkout {
+            width: 100%;
+            background: #ffd814;
+            border: none;
+            padding: 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 15px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #131921;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 25px;
+            z-index: 300;
+            display: none
+        }
+
+    
+        footer {
+            background: #232f3e;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            margin-top: 20px
+        }
+
+        @media(max-width:700px) {
+
+            .loc,
+            .nav-item {
+                display: none
+            }
+
+            .top {
+                flex-wrap: wrap
+            }
+
+            .search {
+                order: 3;
+                flex-basis: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+        <div class="logo">amazon<i>.in</i></div>
+        <div class="loc">Deliver to<br><b>📍 Delhi 110001</b></div>
+        <div class="search">
+            <select>
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+            </select>
+            <input id="searchInput" placeholder="Search Amazon.in" oninput="render()">
+            <button onclick="render()">🔍</button>
+        </div>
+        <div class="nav-item">Hello, Khushi<br><b>Account & Lists</b></div>
+        <div class="nav-item">Returns<br><b>& Orders</b></div>
+        <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+    </div>
+
+    <div class="sub"><span>☰ All</span><span>Today's Deals</span><span>Best
+            Sellers</span><span>Mobiles</span><span>Electronics</span><span>Fashion</span><span>Home &
+            Kitchen</span><span>Prime</span><span>Customer Service</span></div>
+
+    <div class="hero">
+        <div class="hero-box">
+            <h2>Great Indian Festival is LIVE! 🔥 Up to 80% OFF</h2>
+            <p>Best deals on Electronics, Fashion & More | Free delivery on Prime</p>
+            <button onclick="filterCat('all')">Shop Now →</button>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterCat('all',this)">All</button>
+        <button onclick="filterCat('electronics',this)">Electronics</button>
+        <button onclick="filterCat('fashion',this)">Fashion</button>
+        <button onclick="filterCat('home',this)">Home</button>
+        <select id="sort" onchange="render()">
+            <option value="popular">Sort: Popular</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+        <span id="resultCount" style="font-size:13px;color:#565959"></span>
+    </div>
+
+    <div class="wrap">
+        <h2 class="section-title">Products for you</h2>
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-head">
+            <h3>Your Cart 🛒</h3><span style="cursor:pointer;font-size:20px" onclick="closeCart()">✕</span>
+        </div>
+        <div class="drawer-body" id="cartBody"></div>
+        <div class="drawer-foot">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Subtotal:</b><b
+                    id="total">₹0</b></div>
+            <p style="font-size:12px;color:green;margin-bottom:10px">✅ FREE delivery | You save <span
+                    id="save">₹0</span></p>
+            <button class="checkout" onclick="checkout()">Proceed to Buy</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <footer>© 2026 amazon.in Clone • Made by Khushi • This is a demo project for learning • <br><br>Back to top ↑
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Wireless Bluetooth Headphones", cat: "electronics", price: 999, old: 2999, rating: 4.8, reviews: "12,402", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600", off: "67% off" },
+            { id: 2, name: "Smart Watch with Fitness Tracker", cat: "electronics", price: 1999, old: 4999, rating: 4.5, reviews: "8,210", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600", off: "60% off" },
+            { id: 3, name: "Nike Sports Shoes - Running", cat: "fashion", price: 1499, old: 3499, rating: 4.4, reviews: "5,320", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600", off: "57% off" },
+            { id: 4, name: "DSLR Camera 24MP", cat: "electronics", price: 24999, old: 34999, rating: 4.9, reviews: "2,110", img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600", off: "29% off" },
+            { id: 5, name: "Stylish Denim Jacket", cat: "fashion", price: 899, old: 1999, rating: 4.3, reviews: "3,450", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600", off: "55% off" },
+            { id: 6, name: "Wireless Earbuds Pro", cat: "electronics", price: 1299, old: 3999, rating: 4.6, reviews: "22,180", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600", off: "68% off" },
+            { id: 7, name: "Home Decor Lamp", cat: "home", price: 649, old: 1299, rating: 4.2, reviews: "1,890", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600", off: "50% off" },
+            { id: 8, name: "Sunglasses UV Protection", cat: "fashion", price: 499, old: 1499, rating: 4.5, reviews: "6,700", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600", off: "67% off" },
+            { id: 9, name: "Gaming Keyboard RGB", cat: "electronics", price: 1799, old: 3999, rating: 4.7, reviews: "9,340", img: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600", off: "55% off" },
+            { id: 10, name: "Comfort Chair - Office", cat: "home", price: 4999, old: 8999, rating: 4.6, reviews: "4,120", img: "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600", off: "44% off" },
+            { id: 11, name: "Leather Handbag", cat: "fashion", price: 1199, old: 2999, rating: 4.4, reviews: "2,980", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600", off: "60% off" },
+            { id: 12, name: "Air Fryer 4L", cat: "home", price: 3999, old: 7999, rating: 4.8, reviews: "7,650", img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=600", off: "50% off" },
+        ];
+        let currentCat = 'all';
+        let cart = {};
+        let wishlist = new Set();
+
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            render();
+        }
+        function showToast(msg) {
+            let t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 2000);
+        }
+        function render() {
+            let q = document.getElementById('searchInput').value.toLowerCase();
+            let sort = document.getElementById('sort').value;
+            let list = products.filter(p => (currentCat === 'all' || p.cat === currentCat) && p.name.toLowerCase().includes(q));
+            if (sort === 'low') list.sort((a, b) => a.price - b.price);
+            if (sort === 'high') list.sort((a, b) => b.price - a.price);
+            if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+            document.getElementById('resultCount').innerText = list.length + " results found";
+            document.getElementById('grid').innerHTML = list.map(p => `
+  <div class="card">
+    <span class="badge">${p.off}</span>
+    <span class="heart ${wishlist.has(p.id) ? 'active' : ''}" onclick="toggleWish(${p.id})">${wishlist.has(p.id) ? '❤️' : '🤍'}</span>
+    <img src="${p.img}">
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <div class="stars">⭐ ${p.rating} | ${p.reviews} ratings</div>
+      <div class="price">₹${p.price.toLocaleString('en-IN')} <del>₹${p.old.toLocaleString('en-IN')}</del> <small>Save ₹${(p.old - p.price).toLocaleString('en-IN')}</small></div>
+      <div class="delivery">FREE delivery <b>Tomorrow</b> • Prime</div>
+      <div class="btn-row">
+        <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+        <button class="btn-buy" onclick="buyNow(${p.id})">Buy Now</button>
+      </div>
+    </div>
+  </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:40px">No products found 😢 Try another search</p>';
+        }
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1; updateCart();
+            let p = products.find(x => x.id === id); showToast(p.name + " added to cart 🛒");
+        }
+        function buyNow(id) { addToCart(id); openCart(); }
+        function toggleWish(id) {
+            if (wishlist.has(id)) wishlist.delete(id); else wishlist.add(id);
+            render(); showToast(wishlist.has(id) ? "Added to Wishlist ❤️" : "Removed from Wishlist");
+        }
+        function updateCart() {
+            let count = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById('cartCount').innerText = count;
+            let body = document.getElementById('cartBody');
+            if (count === 0) { body.innerHTML = '<p style="text-align:center;padding:40px;color:#666">Your cart is empty 🛒<br><br>Add some products!</p>'; }
+            else {
+                body.innerHTML = Object.keys(cart).map(id => {
+                    let p = products.find(x => x.id == id); let qty = cart[id];
+                    return `<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><div>₹${p.price.toLocaleString('en-IN')}</div><div class="qty"><button onclick="changeQty(${id},-1)">-</button><b>${qty}</b><button onclick="changeQty(${id},1)">+</button></div><div class="remove" onclick="removeItem(${id})">Remove</div></div></div>`
+                }).join('');
+            }
+            let total = Object.keys(cart).reduce((s, id) => s + products.find(x => x.id == id).price * cart[id], 0);
+            let save = Object.keys(cart).reduce((s, id) => { let p = products.find(x => x.id == id); return s + (p.old - p.price) * cart[id] }, 0);
+            document.getElementById('total').innerText = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('save').innerText = '₹' + save.toLocaleString('en-IN');
+        }
+        function changeQty(id, d) { cart[id] += d; if (cart[id] <= 0) delete cart[id]; updateCart(); }
+        function removeItem(id) { delete cart[id]; updateCart(); }
+        function openCart() { document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+        function closeCart() { document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+        function checkout() {
+            if (Object.keys(cart).length === 0) { alert("Cart khaali hai! Pehle kuch add karo."); return; }
+            alert("🎉 Order Placed Successfully!\n\nThank you Khushi! Tumhara order kal deliver ho jayega.");
+            cart = {}; updateCart(); closeCart();
+        }
+        render(); updateCart();
+    </script>
+</body>
+
+</html>
